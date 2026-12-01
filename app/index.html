@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f9" />
+    <title>Editor šablon</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261027" />
+    <link rel="stylesheet" href="./styles.css?v=canvas-section-title-color-20261123-1" />
+  </head>
+  <body>
+    <main class="app" aria-label="InApp Demo - Editor šablon">
+      <aside class="rail" aria-label="Hlavní navigace">
+        <div class="rail-top">
+          <div class="brand-logo-wrap">
+            <button class="brand-logo-toggle" type="button" aria-label="Rozbalit hlavní menu" aria-expanded="false">
+              <img class="brand-logo" src="./assets/figma/logo-gradient.svg" alt="" />
+            </button>
+            <div class="brand-expanded-logo" aria-label="ALFA">
+              <img class="brand-logo" src="./assets/figma/logo-gradient.svg" alt="" /><span>ALFA</span>
+            </div>
+            <button class="menu-toggle-wrap" type="button" aria-label="Sbalit hlavní menu" aria-expanded="false" title="Sbalit menu">
+              <img class="menu-toggle-icon-default" src="./assets/figma/main-menu-toggle.svg" alt="" />
+              <img class="menu-toggle-icon-hover" src="./assets/figma/main-menu-toggle-hovered.svg" alt="" />
+              <img class="menu-toggle-icon-rotated" src="./assets/figma/main-menu-toggle-rotated.svg" alt="" />
+            </button>
+          </div>
+          <nav class="rail-nav">
+            <a class="rail-item" href="#" aria-label="Dashboard"><span class="rail-icon"><img src="./assets/figma/menu-home.svg" alt="" /></span><span class="rail-label">Dashboard</span></a>
+            <a class="rail-item" href="#" aria-label="SMS"><span class="rail-icon"><img src="./assets/figma/menu-sms.svg" alt="" /></span><span class="rail-label">SMS</span></a>
+            <a class="rail-item" href="#" aria-label="Email"><span class="rail-icon"><img src="./assets/figma/menu-mail.svg" alt="" /></span><span class="rail-label">Email</span></a>
+            <a class="rail-item notification" href="#" aria-label="Push notifikace"><span class="rail-icon"><img src="./assets/figma/menu-notification.svg" alt="" /></span><span class="rail-label">Push notifikace</span></a>
+            <a class="rail-item active" href="#" aria-label="In-app zprávy"><span class="rail-icon rail-icon-active"><img src="./assets/figma/menu-inapp.svg" alt="" /></span><span class="rail-label">In-app zprávy</span></a>
+            <a class="rail-item" href="#" aria-label="Datový model"><span class="rail-icon"><img src="./assets/figma/menu-data.svg" alt="" /></span><span class="rail-label">Datový model</span></a>
+            <a class="rail-item" href="#" aria-label="Proměnné"><span class="rail-icon"><img src="./assets/figma/menu-variables.svg" alt="" /></span><span class="rail-label">Proměnné</span></a>
+            <a class="rail-item" href="#" aria-label="Deployment"><span class="rail-icon"><img src="./assets/figma/menu-deploy.svg" alt="" /></span><span class="rail-label">Deployment</span></a>
+            <a class="rail-item" href="#" aria-label="Administrace"><span class="rail-icon"><img src="./assets/figma/menu-settings.svg" alt="" /></span><span class="rail-label">Administrace</span></a>
+          </nav>
+        </div>
+        <div class="rail-bottom">
+          <div class="rail-config"><span class="icon-button" aria-hidden="true"><img src="./assets/figma/menu-config.svg" alt="" /></span><span class="rail-label">Konfigurace</span></div>
+          <div class="avatar"><img class="avatar-image" src="./assets/figma/menu-avatar.svg" alt="" /><span class="avatar-initials">JN</span><span class="avatar-expanded-info"><b>Jan Novák</b><span>ALFA USERS</span></span><img class="avatar-chevron" src="./assets/figma/header-chevron-down-language.svg" alt="" /></div>
+        </div>
+      </aside>
+
+      <aside class="tool-rail" aria-label="Nástroje editoru">
+        <div class="tool-group tool-group-top">
+          <button class="tool-item tool-item-selected tool-select-trigger" type="button" aria-label="Vybrat" data-tooltip="Vybrat"><img src="./assets/figma/toolbar-select-active.svg" alt="" /></button>
+          <div class="tool-tile-grid" role="img" aria-label="Mřížka dlaždic" data-tooltip="Mřížka dlaždic" tabindex="0">
+            <img class="tile-grid-main" src="./assets/figma/toolbar-vector-1.svg" alt="" />
+            <img class="tile-grid-horizontal" src="./assets/figma/toolbar-vector-2.svg" alt="" />
+            <img class="tile-grid-vertical" src="./assets/figma/toolbar-vector-3.svg" alt="" />
+          </div>
+        </div>
+        <img class="tool-divider" src="./assets/figma/toolbar-divider.svg" alt="" />
+        <div class="tool-group tool-group-elements">
+          <button class="tool-item" type="button" aria-label="HTML blok" data-tooltip="HTML blok"><img src="./assets/figma/toolbar-html.svg" alt="" /></button>
+          <button class="tool-item" type="button" aria-label="Obrázek" data-tooltip="Obrázek"><img src="./assets/figma/toolbar-image.svg" alt="" /></button>
+          <button class="tool-item" type="button" aria-label="Tlačítko" data-tooltip="Tlačítko"><img src="./assets/figma/toolbar-button.svg" alt="" /></button>
+          <button class="tool-item" type="button" aria-label="Tabulka" data-tooltip="Tabulka"><img src="./assets/figma/toolbar-tables.svg" alt="" /></button>
+          <button class="tool-item" type="button" aria-label="QR kód" data-tooltip="QR kód"><img src="./assets/figma/toolbar-qr.svg" alt="" /></button>
+        </div>
+        <img class="tool-divider" src="./assets/figma/toolbar-divider.svg" alt="" />
+        <div class="tool-group tool-group-bottom">
+          <button class="tool-item" type="button" aria-label="Sdílené prvky" data-tooltip="Sdílené prvky"><img src="./assets/figma/toolbar-shared.svg" alt="" /></button>
+          <button class="tool-item data-toolbar-trigger" type="button" aria-label="Data" data-tooltip="Data" aria-pressed="false"><img src="./assets/figma/toolbar-data.svg" alt="" /></button>
+        </div>
+      </aside>
+
+      <header class="global-header" aria-label="Nástroje editoru">
+        <div class="editor-tabs-row">
+          <button class="back-button" type="button" aria-label="Přehled">
+            <img src="./assets/figma/header-chevron-left.svg" alt="" />
+            <span>Přehled</span>
+          </button>
+        </div>
+        <div class="header-meta">
+          <div class="language-dropdown">
+            <button class="language" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options">
+              <span class="language-label">jazyk</span><img src="./assets/figma/header-chevron-down-language.svg" alt="" />
+            </button>
+            <div class="language-dropdown-menu" id="language-options" role="menu" aria-label="Vyberte jazyk" hidden>
+              <button class="language-option" type="button" role="menuitemradio" aria-checked="false">English</button>
+              <button class="language-option is-selected" type="button" role="menuitemradio" aria-checked="true">česky</button>
+              <button class="language-option" type="button" role="menuitemradio" aria-checked="false">Ukrajinština</button>
+            </div>
+          </div>
+          <span class="header-add-icon"><img src="./assets/figma/header-add.svg" alt="" /></span>
+          <span class="header-meta-divider" aria-hidden="true"><img src="./assets/figma/header-divider.svg" alt="" /></span>
+          <div class="template-dropdown">
+            <button class="template-select" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="template-version-options">
+              <span class="template-name">test_billing_2025_04_26112 - v.01</span>
+              <img class="template-chevron" src="./assets/figma/header-chevron-down-template.svg" alt="" />
+              <span class="version-chip">v.01</span>
+            </button>
+            <div class="template-version-panel" id="template-version-options" role="group" aria-label="Informace o verzi šablony" hidden>
+              <div class="template-version-row">
+                <span class="template-version-label">identita:</span>
+                <div class="template-version-values"><span class="template-version-chip is-identity">OMS</span></div>
+              </div>
+              <div class="template-version-row is-separated">
+                <span class="template-version-label">releasy:</span>
+                <div class="template-version-values">
+                  <span class="template-version-chip is-release">R25-Q1</span>
+                  <span class="template-version-chip is-release">R25-Q2</span>
+                  <span class="template-version-chip is-release">R25-Q3</span>
+                  <span class="template-version-chip is-release">R25-Q4</span>
+                </div>
+              </div>
+              <div class="template-version-row">
+                <span class="template-version-label">nasazeno:</span>
+                <div class="template-version-values">
+                  <span class="template-version-chip is-deployed">O2-Preprod</span>
+                  <span class="template-version-chip is-deployed">dev</span>
+                  <span class="template-version-chip is-deployed">test</span>
+                  <span class="template-version-chip is-deployed">test2</span>
+                  <span class="template-version-chip is-deployed">vig-test</span>
+                  <span class="template-version-chip is-deployed">vig-dev</span>
+                  <span class="template-version-chip is-deployed">marketing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="header-icon-group">
+            <button class="header-icon-button" type="button" aria-label="Maximalizovat obsah" aria-pressed="false" title="Maximalizovat obsah">
+              <img src="./assets/figma/header-maximize-passive.svg" alt="" />
+            </button>
+            <div class="data-sources-wrap">
+              <button class="header-icon-button data-sources-trigger" type="button" aria-label="Vybrat datový vzorek" aria-expanded="false" aria-controls="data-sources-popover" title="Vybrat datový vzorek">
+                <img class="data-sources-icon-passive" src="./assets/figma/header-data-sources-passive.svg" alt="" />
+                <img class="data-sources-icon-white" src="./assets/figma/header-data-sources-hover.svg" alt="" />
+              </button>
+              <div class="data-sources-popover" id="data-sources-popover" role="dialog" aria-label="Datové vzorky" hidden>
+                <div class="data-sources-top">
+                  <div class="data-sources-title-row">
+                    <strong>Datové vzorky</strong>
+                  </div>
+                  <div class="data-sources-search">
+                    <label class="sr-only" for="data-sources-query">Hledat datový vzorek</label>
+                    <input id="data-sources-query" class="data-sources-query" type="text" placeholder="Hledat..." autocomplete="off" />
+                    <img class="data-sources-search-icon" src="./assets/figma/sample-search.svg" alt="" />
+                    <button class="data-sources-clear" type="button" aria-label="Vymazat hledání" hidden>
+                      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M12 4 4 12M4 4l8 8" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="data-sources-list" role="list">
+                  <section class="sample-accordion" data-sample-group="Akordeon">
+                    <button class="sample-accordion-title" type="button" aria-expanded="true">
+                      <img class="sample-list-icon" src="./assets/figma/sample-list.svg" alt="" />
+                      <span>Akordeon</span>
+                      <img class="sample-chevron" src="./assets/figma/sample-chevron-a.svg" alt="" />
+                    </button>
+                    <div class="sample-items">
+                      <button class="sample-item is-selected" type="button" aria-pressed="true" data-sample-name="Nový zákazník"><span>Nový zákazník</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Získat 15% slevu"><span>Získat 15% slevu</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Vítejte zpět"><span>Vítejte zpět</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Letní kolekce"><span>Letní kolekce</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Dokončete objednávku"><span>Dokončete objednávku</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                    </div>
+                  </section>
+                  <section class="sample-accordion" data-sample-group="Akordeon">
+                    <button class="sample-accordion-title" type="button" aria-expanded="true">
+                      <img class="sample-list-icon" src="./assets/figma/sample-list.svg" alt="" />
+                      <span>Akordeon</span>
+                      <img class="sample-chevron" src="./assets/figma/sample-chevron-a.svg" alt="" />
+                    </button>
+                    <div class="sample-items">
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Zásilka na cestě"><span>Zásilka na cestě</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Vaše rezervace"><span>Vaše rezervace</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Novinka ve vašem okolí"><span>Novinka ve vašem okolí</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Obnovit předplatné"><span>Obnovit předplatné</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                      <button class="sample-item" type="button" aria-pressed="false" data-sample-name="Upozornění na změnu"><span>Upozornění na změnu</span><img class="sample-check" src="./assets/figma/sample-checkbox.svg?v=check-20261027-2" alt="" /></button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="finish-button" type="button">Dokončit</button>
+        </div>
+      </header>
+
+      <section class="layers" aria-label="Vrstvy šablony">
+        <div class="layer-tree-viewport" id="layer-tree-viewport">
+          <div class="layer-tree" id="layer-tree" role="tree" aria-label="Struktura šablony"></div>
+        </div>
+        <div class="data-toolbar" id="data-toolbar" aria-label="Knihovna kontejnerů" hidden>
+          <div class="data-toolbar-head">
+            <span class="sr-only">Knihovna kontejnerů</span>
+            <button class="data-toolbar-close" type="button" aria-label="Zavřít knihovnu kontejnerů" title="Zavřít">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <div class="data-toolbar-extended">
+            <section class="data-toolbar-section">
+              <h2>Soukromé kontejnery</h2>
+              <div class="data-toolbar-icons" aria-label="Soukromé kontejnery">
+                <button class="data-toolbar-icon data-mode-choice" type="button" data-toolbar-view="generic" aria-label="Obecný kontejner" aria-pressed="false"><img src="./assets/figma/tree-container.svg" alt="" /></button>
+                <button class="data-toolbar-icon data-mode-choice" type="button" data-toolbar-view="grid" aria-label="Dlaždicový kontejner" aria-pressed="false"><img src="./assets/figma/tree-tile-grid.svg" alt="" /></button>
+              </div>
+            </section>
+            <section class="data-toolbar-section">
+              <h2>Soukromé komponenty</h2>
+              <div class="data-toolbar-icons" aria-label="Soukromé komponenty">
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-html.svg" alt="HTML blok" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-image.svg" alt="Obrázek" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-button.svg" alt="Tlačítko" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-tables.svg" alt="Tabulka" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-qr.svg" alt="QR kód" /></span>
+              </div>
+            </section>
+            <section class="data-toolbar-section">
+              <h2>Sdílené kontejnery</h2>
+              <div class="data-toolbar-icons" aria-label="Sdílené kontejnery">
+                <button class="data-toolbar-icon data-mode-choice" type="button" data-toolbar-view="generic" aria-label="Obecné kontejnery" aria-pressed="false"><img src="./assets/figma/tree-container.svg" alt="" /></button>
+                <button class="data-toolbar-icon data-mode-choice" type="button" data-toolbar-view="grid" aria-label="Dlaždicové kontejnery" aria-pressed="false"><img src="./assets/figma/tree-tile-grid.svg" alt="" /></button>
+              </div>
+            </section>
+            <section class="data-toolbar-section">
+              <h2>Sdílené komponenty</h2>
+              <div class="data-toolbar-icons" aria-label="Sdílené komponenty">
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-html.svg" alt="HTML blok" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-image.svg" alt="Obrázek" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-button.svg" alt="Tlačítko" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-tables.svg" alt="Tabulka" /></span>
+                <span class="data-toolbar-icon"><img src="./assets/figma/toolbar-qr.svg" alt="QR kód" /></span>
+              </div>
+            </section>
+          </div>
+          <section class="data-toolbar-layouts" hidden aria-live="polite">
+            <h2 class="data-toolbar-layout-title"></h2>
+            <label class="data-toolbar-search">
+              <span class="sr-only">Hledat layout</span>
+              <input class="data-toolbar-query" type="text" placeholder="Hledat kontejnery…" autocomplete="off" />
+              <img src="./assets/figma/sample-search.svg" alt="" />
+            </label>
+            <div class="data-toolbar-results" role="list"></div>
+            <p class="data-toolbar-empty" hidden>Žádné odpovídající layouty</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Pracovní plocha">
+        <nav class="breadcrumbs" id="breadcrumbs" aria-label="Drobečková navigace"></nav>
+        <div class="canvas-area">
+          <div class="canvas-sheet" aria-label="Plátno">
+            <div class="canvas-components" role="list" aria-label="Komponenty na plátně"></div>
+          </div>
+        </div>
+        <footer class="workspace-footer">
+          <div class="viewport-badge" aria-label="Breakpoint: 390+ px">
+            <div class="device-switch" role="group" aria-label="Velikost náhledu">
+              <button class="device-option" type="button" data-device="desktop" aria-label="Desktop" aria-pressed="true" title="Desktop">
+                <img src="./assets/figma/footer-desktop.svg" data-active-icon="./assets/figma/footer-desktop.svg" data-passive-icon="./assets/figma/footer-desktop-passive.svg" alt="" />
+              </button>
+              <button class="device-option" type="button" data-device="mobile" aria-label="Mobil" aria-pressed="false" title="Mobil">
+                <img src="./assets/figma/footer-smartphone.svg" data-active-icon="./assets/figma/footer-smartphone-active.svg" data-passive-icon="./assets/figma/footer-smartphone.svg" alt="" />
+              </button>
+            </div>
+            <span><span class="breakpoint-label">Breakpoint:</span> <strong class="breakpoint-value">390+</strong> <span class="breakpoint-unit">px</span></span>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="Nastavení vybraného bloku">
+        <div class="inspector-header">
+          <div class="inspector-heading">
+            <img class="sliders-icon" src="./assets/figma/inspector-settings.svg" alt="" />
+            <strong>Nastavení</strong>
+            <button class="panel-toggle" type="button" aria-label="Sbalit sidebar nastavení" aria-controls="inspector-panel" aria-expanded="true" title="Sbalit sidebar">
+              <img src="./assets/figma/inspector-toggle.svg?v=toggle-20261027-2" alt="" />
+            </button>
+          </div>
+          <div class="selected-element"><span>Vybraný element:</span><b>HTML Block</b></div>
+          <div class="inspector-tabs" role="tablist" aria-label="Zobrazení sidebaru">
+            <button class="inspector-tab" id="inspector-tab-styles" type="button" role="tab" aria-selected="true" aria-controls="inspector-styles">Styly</button>
+            <button class="inspector-tab" id="inspector-tab-properties" type="button" role="tab" aria-selected="false" aria-controls="inspector-properties" tabindex="-1">Vlastnosti</button>
+          </div>
+        </div>
+
+        <div class="inspector-content" id="inspector-panel">
+          <div class="inspector-pane" id="inspector-styles" role="tabpanel" aria-labelledby="inspector-tab-styles">
+            <section class="field-group compact">
+              <button class="field-title" type="button" aria-expanded="true">Název <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <input class="input" type="text" placeholder="zadejte název obrázku" aria-label="Název" />
+            </section>
+            <section class="field-group has-divider image-button-group">
+              <button class="field-title" type="button" aria-expanded="true">Tlačítko s obrázkem <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="toggle-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Tlačítko obsahuje obrázek"><span></span></button><span>tlačítko obsahuje obrázek</span></div>
+              <div class="field-label-row"><span>Zdroj URL obrázku <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><img class="diamond" src="./assets/figma/inspector-frame.svg" alt="" /></div>
+              <textarea class="textarea image-url" aria-label="Zdroj URL obrázku">https://sample.com/image.jpg</textarea>
+              <div class="number-pair">
+                <label><span>Dash</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Dash" /><i>px</i></div></label>
+                <label><span>Gap</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Gap" /><i>px</i></div></label>
+              </div>
+            </section>
+            <section class="field-group source-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Zdroj URL <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="field-label-row"><span>Source URL <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><img class="diamond" src="./assets/figma/inspector-frame.svg" alt="" /></div>
+              <textarea class="textarea source-url" aria-label="Source URL">https://pds.com/image.png?p1={cust_id}{some_var}{/dynamicky-text}</textarea>
+            </section>
+            <section class="field-group position-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Pozice obrázku <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="segmented" role="group" aria-label="Pozice obrázku"><button type="button" aria-pressed="false">Před textem</button><button class="chosen" type="button" aria-pressed="true">Za textem</button></div>
+            </section>
+            <section class="field-group target-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Odkaz URL <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="field-label-row"><span>Target URL <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><img class="diamond" src="./assets/figma/inspector-frame.svg" alt="" /></div>
+              <textarea class="textarea target-url" aria-label="Target URL">https://</textarea>
+            </section>
+            <section class="field-group accessibility-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Přístupnost <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="field-label-row"><span>Alternativní text <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><img class="diamond" src="./assets/figma/inspector-frame.svg" alt="" /></div>
+              <textarea class="textarea" aria-label="Alternativní text">krátký textový popis obrázku</textarea>
+              <div class="field-label-row secondary-label"><span>Titulek <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><img class="diamond" src="./assets/figma/inspector-frame.svg" alt="" /></div>
+              <textarea class="textarea" aria-label="Titulek">vlastní znění tooltipu</textarea>
+            </section>
+            <section class="field-group conditional-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Podmínění zobrazení <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="toggle-row conditional-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Viditelné při splnění podmínky"><span></span></button><span>viditelné při splnění podmínky</span><img class="diamond" src="./assets/figma/inspector-frame-1.svg" alt="" /></div>
+            </section>
+            <section class="field-group priority-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Priorita načítání <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="segmented priority" role="group" aria-label="Priorita načítání"><button class="chosen" type="button" aria-pressed="true">Auto</button><button type="button" aria-pressed="false">Nízká</button><button type="button" aria-pressed="false">Vysoká</button></div>
+            </section>
+          </div>
+
+          <div class="inspector-pane" id="inspector-properties" role="tabpanel" aria-labelledby="inspector-tab-properties" hidden>
+            <section class="field-group property-group">
+              <button class="field-title" type="button" aria-expanded="true">Rozměry <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="property-grid">
+                <div class="property-field"><span>Šířka</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Šířka" /><i>vw</i></div></div>
+                <div class="property-field"><span>Výška</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Výška" /><i>vh</i></div></div>
+                <div class="property-field"><span>Min šířka</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Min šířka" /><i>%</i></div></div>
+                <div class="property-field"><span>Max šířka</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Max šířka" /><i>px</i></div></div>
+              </div>
+            </section>
+            <section class="field-group property-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Rozvržení a přizpůsobení <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="property-grid">
+                <div class="property-field"><span>Aspect-Ratio <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><div class="property-dropdown"><button class="property-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Aspect-Ratio" data-value="Auto"><span class="property-select-label">Auto</span><img src="./assets/figma/inspector-chevron.svg" alt="" /></button><div class="property-select-menu" role="listbox" aria-label="Aspect-Ratio" hidden><button class="property-select-option" type="button" role="option" aria-selected="true" data-value="Auto">Auto</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="1:1">1:1</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="4:3">4:3</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="3:2">3:2</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="16:9">16:9</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="9:16">9:16</button></div></div></div>
+                <div class="property-field"><span>Object-Fit <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><div class="property-dropdown"><button class="property-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Object-Fit" data-value="Cover"><span class="property-select-label">Cover</span><img src="./assets/figma/inspector-chevron.svg" alt="" /></button><div class="property-select-menu" role="listbox" aria-label="Object-Fit" hidden><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Fill">Fill</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Contain">Contain</button><button class="property-select-option" type="button" role="option" aria-selected="true" data-value="Cover">Cover</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="None">None</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Scale-Down">Scale-Down</button></div></div></div>
+              </div>
+              <div class="property-field align-field"><span>Align-Self <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></span><div class="segmented align-self" role="group" aria-label="Align-Self"><button class="chosen" type="button" aria-pressed="true">Start</button><button type="button" aria-pressed="false">Center</button><button type="button" aria-pressed="false">End</button><button type="button" aria-pressed="false">Stretch</button></div></div>
+            </section>
+            <section class="field-group property-group spacing-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Odsazení <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="spacing-label">Vnitřní odsazení <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></div>
+              <div class="spacing-diagram" aria-label="Vnitřní odsazení">
+                <span class="spacing-outline"></span><div class="spacing-value top"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnitřní odsazení nahoře" /></div><i>px</i></div><div class="spacing-value left"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnitřní odsazení vlevo" /></div><i>px</i></div><div class="spacing-value right"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnitřní odsazení vpravo" /></div><i>px</i></div><div class="spacing-value bottom"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnitřní odsazení dole" /></div><i>px</i></div>
+              </div>
+              <div class="spacing-label outer-spacing-label">Vnější odsazení <img class="info-icon" src="./assets/figma/inspector-icon.svg" alt="" /></div>
+              <div class="spacing-diagram" aria-label="Vnější odsazení">
+                <span class="spacing-outline"></span><div class="spacing-value top"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnější odsazení nahoře" /></div><i>px</i></div><div class="spacing-value left"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnější odsazení vlevo" /></div><i>px</i></div><div class="spacing-value right"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnější odsazení vpravo" /></div><i>px</i></div><div class="spacing-value bottom"><div class="spacing-number-field"><input type="number" value="0" aria-label="Vnější odsazení dole" /></div><i>px</i></div>
+              </div>
+            </section>
+            <section class="field-group property-group shadow-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Stínování objektu <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="property-grid">
+                <div class="property-field"><span>Offset-X</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Offset-X" /><i>px</i></div></div>
+                <div class="property-field"><span>Offset-Y</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Offset-Y" /><i>px</i></div></div>
+                <div class="property-field"><span>Rozostření</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Rozostření" /><i>px</i></div></div>
+                <div class="property-field"><span>Rozsah</span><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Rozsah" /><i>px</i></div></div>
+              </div>
+              <div class="property-field inset-field"><span>Umístění</span><div class="segmented" role="group" aria-label="Umístění stínu"><button class="chosen" type="button" aria-pressed="true">Inset</button><button type="button" aria-pressed="false">Outset</button></div></div>
+              <div class="color-row"><span>Barva</span><div class="color-value"><button class="color-swatch large color-picker-trigger" type="button" aria-label="Vybrat barvu stínování" data-color="#36C4A0" style="--swatch-color:#36C4A0"></button><div class="color-details">
+                <button class="color-copy color-copy-hex" type="button" data-copy-format="hex" aria-label="Kopírovat odstín ve formátu HEX">
+                  <span class="color-code-label">HEX</span><b class="color-hex">#36C4A0</b>
+                  <span class="color-copy-tooltip" role="tooltip">Kliknutím zkopírujte odstín (HEX)<img src="./assets/figma/color-picker/copy-tooltip-pointer.svg" alt="" /></span>
+                </button>
+                <button class="color-copy color-copy-rgb" type="button" data-copy-format="rgb" aria-label="Kopírovat odstín ve formátu RGB">
+                  <span class="color-code-label">RGB</span><b class="color-rgb">54 196 160</b>
+                  <span class="color-copy-tooltip" role="tooltip">Kliknutím zkopírujte odstín (RGB)<img src="./assets/figma/color-picker/copy-tooltip-pointer.svg" alt="" /></span>
+                </button>
+                <span class="color-copy-feedback" role="status" aria-live="polite" hidden><img src="./assets/figma/color-picker/copy-success-check.svg" alt="" />Zkopírováno do schránky</span>
+              </div></div></div>
+            </section>
+            <section class="field-group property-group border-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Ohraničení <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="border-columns"><span>Tloušťka ↑</span><span>Styl ↑</span><span>Barva ↑</span></div>
+              <div class="border-row"><div class="unit-input"><input class="unit-value" type="number" value="1" aria-label="Tloušťka ohraničení 1" /><i>px</i></div><div class="property-dropdown border-style-dropdown"><button class="property-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Styl ohraničení 1" data-value="Solid"><span class="property-select-label">Solid</span><img src="./assets/figma/inspector-chevron.svg" alt="" /></button><div class="property-select-menu" role="listbox" aria-label="Styl ohraničení 1" hidden><button class="property-select-option" type="button" role="option" aria-selected="true" data-value="Solid">Solid</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Dashed">Dashed</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Dotted">Dotted</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="None">None</button></div></div><button class="color-swatch color-picker-trigger" type="button" aria-label="Vybrat barvu ohraničení" data-color="#36C4A0" style="--swatch-color:#36C4A0"></button></div>
+              <div class="border-row"><div class="unit-input"><input class="unit-value" type="number" value="120" aria-label="Tloušťka ohraničení 2" /><i>px</i></div><div class="property-dropdown border-style-dropdown"><button class="property-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Styl ohraničení 2" data-value="Solid"><span class="property-select-label">Solid</span><img src="./assets/figma/inspector-chevron.svg" alt="" /></button><div class="property-select-menu" role="listbox" aria-label="Styl ohraničení 2" hidden><button class="property-select-option" type="button" role="option" aria-selected="true" data-value="Solid">Solid</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Dashed">Dashed</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Dotted">Dotted</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="None">None</button></div></div><button class="color-swatch red color-picker-trigger" type="button" aria-label="Vybrat barvu ohraničení" data-color="#F2384B" style="--swatch-color:#F2384B"></button></div>
+              <div class="border-row"><div class="unit-input"><input class="unit-value" type="number" value="0" aria-label="Tloušťka ohraničení 3" disabled /><i>px</i></div><div class="property-dropdown border-style-dropdown"><button class="property-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Styl ohraničení 3" data-value="None"><span class="property-select-label">None</span><img src="./assets/figma/inspector-chevron.svg" alt="" /></button><div class="property-select-menu" role="listbox" aria-label="Styl ohraničení 3" hidden><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Solid">Solid</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Dashed">Dashed</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Dotted">Dotted</button><button class="property-select-option" type="button" role="option" aria-selected="true" data-value="None">None</button></div></div><button class="color-swatch pale color-picker-trigger" type="button" aria-label="Vybrat barvu ohraničení" data-color="#BCECDF" style="--swatch-color:#BCECDF"></button></div>
+              <div class="border-row"><div class="unit-input"><input class="unit-value" type="number" value="1" aria-label="Tloušťka ohraničení 4" /><i>px</i></div><div class="property-dropdown border-style-dropdown"><button class="property-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Styl ohraničení 4" data-value="Dashed"><span class="property-select-label">Dashed</span><img src="./assets/figma/inspector-chevron.svg" alt="" /></button><div class="property-select-menu" role="listbox" aria-label="Styl ohraničení 4" hidden><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Solid">Solid</button><button class="property-select-option" type="button" role="option" aria-selected="true" data-value="Dashed">Dashed</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="Dotted">Dotted</button><button class="property-select-option" type="button" role="option" aria-selected="false" data-value="None">None</button></div></div><button class="color-swatch blue color-picker-trigger" type="button" aria-label="Vybrat barvu ohraničení" data-color="#0078D7" style="--swatch-color:#0078D7"></button></div>
+            </section>
+            <section class="field-group property-group radius-group has-divider">
+              <button class="field-title" type="button" aria-expanded="true">Radius <img class="chevron-down" src="./assets/figma/inspector-chevron.svg" alt="" /></button>
+              <div class="radius-row">
+                <div class="property-field">
+                  <span>Celkový radius</span>
+                  <div class="unit-input radius-master"><input class="unit-value" type="text" inputmode="decimal" value="0" aria-label="Radius všech rohů" autocomplete="off" /><i>px</i></div>
+                </div>
+                <button class="radius-mode-toggle" type="button" aria-label="Nastavit každý roh zvlášť" aria-expanded="false" aria-pressed="false" title="Nastavit každý roh zvlášť">
+                  <img src="./assets/figma/inspector-border-radius.svg" alt="" />
+                </button>
+              </div>
+              <div class="radius-corners" hidden>
+                <div class="property-field"><span>Horní levý roh</span><div class="unit-input radius-corner"><input class="unit-value" type="number" value="0" aria-label="Radius horního levého rohu" /><i>px</i></div></div>
+                <div class="property-field"><span>Horní pravý roh</span><div class="unit-input radius-corner"><input class="unit-value" type="number" value="0" aria-label="Radius horního pravého rohu" /><i>px</i></div></div>
+                <div class="property-field"><span>Dolní levý roh</span><div class="unit-input radius-corner"><input class="unit-value" type="number" value="0" aria-label="Radius dolního levého rohu" /><i>px</i></div></div>
+                <div class="property-field"><span>Dolní pravý roh</span><div class="unit-input radius-corner"><input class="unit-value" type="number" value="0" aria-label="Radius dolního pravého rohu" /><i>px</i></div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <footer class="inspector-actions"><button class="save" type="button" disabled aria-disabled="true">Uložit</button><button class="cancel" type="button">Zrušit</button></footer>
+        <button class="inspector-minimal-toggle" type="button" aria-label="Rozbalit sidebar nastavení" aria-controls="inspector-panel" aria-expanded="false" title="Rozbalit sidebar">
+          <img src="./assets/figma/inspector-toggle-rotated.svg?v=toggle-20261027-2" alt="" />
+        </button>
+      </aside>
+    </main>
+    <div class="color-picker" id="color-picker" role="dialog" aria-label="Výběr barvy" hidden>
+      <div class="color-picker-canvas" data-color-control="sv" role="slider" tabindex="0" aria-label="Sytost a jas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div class="color-picker-canvas-hue"></div><div class="color-picker-canvas-white"></div><div class="color-picker-canvas-black"></div>
+        <img class="picker-canvas-handle" src="./assets/figma/color-picker/selector-canvas.svg" alt="" />
+      </div>
+      <div class="color-picker-slider-row">
+        <div class="color-picker-tracks">
+          <div class="color-picker-track hue-track" data-color-control="hue" role="slider" tabindex="0" aria-label="Odstín" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+            <div class="hue-track-gradient"></div><img class="picker-track-handle hue-handle" src="./assets/figma/color-picker/selector-slider.svg" alt="" />
+          </div>
+        </div>
+        <div class="picker-preview" aria-hidden="true"><span class="picker-preview-top"></span><span class="picker-preview-bottom"></span></div>
+      </div>
+      <div class="color-picker-values">
+        <label class="sr-only" for="color-picker-hex">HEX barva</label>
+        <input class="picker-hex" id="color-picker-hex" type="text" value="#36C4A0" maxlength="7" autocomplete="off" spellcheck="false" />
+        <div class="picker-channel-group">
+          <label class="sr-only" for="color-channel-1">Červená složka</label><input class="picker-channel" id="color-channel-1" type="number" min="0" max="255" value="54" />
+          <label class="sr-only" for="color-channel-2">Zelená složka</label><input class="picker-channel" id="color-channel-2" type="number" min="0" max="255" value="196" />
+          <label class="sr-only" for="color-channel-3">Modrá složka</label><input class="picker-channel" id="color-channel-3" type="number" min="0" max="255" value="160" />
+        </div>
+      </div>
+      <div class="color-picker-footer">
+        <div class="picker-actions"><button class="picker-apply" type="button">Vybrat odstín</button><button class="picker-cancel" type="button">Storno</button></div>
+      </div>
+    </div>
+    <script src="./tree.js?v=selected-element-name-20261123-1"></script>
+    <script src="./sidebar.js?v=rail-nav-target-centers-20261110-1"></script>
+    <script src="./canvas-components.js?v=canvas-select-node-20261123-1"></script>
+  </body>
+</html>
