@@ -199,6 +199,20 @@
   footer .text-dim{color:#CFCBC1;}
   .lightbox{background:rgba(20,20,20,.92);}
 
+  /* ---------- unified rhythm: one type scale, one spacing scale ---------- */
+  :root{--gap-block:80px; --gap-rule:28px; --gap-para:20px;}
+  section, .section-border-bottom-padded, .section-border-bottom-pad-top{padding:112px 0;}
+  .section-title{margin-bottom:40px;}
+  .lede, .lead{font-size:22px; line-height:1.5; font-weight:400; color:var(--navy); max-width:30em;}
+  .section-body, .responsive-block p, .mono-small{max-width:34em;}
+  .section-body p + p, .responsive-block p + p{margin-top:var(--gap-para);}
+  .block, .responsive-block{margin-top:var(--gap-block);}
+  .block--rule, .responsive-block{padding-top:var(--gap-rule); border-top:1px solid var(--navy);}
+  .block-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:24px 40px;}
+  .block-split > h3{margin-bottom:0;}
+  .role-list{gap:10px;}
+  @media (max-width:720px){ .block-split{grid-template-columns:1fr;} section, .section-border-bottom-padded, .section-border-bottom-pad-top{padding:80px 0;} :root{--gap-block:56px;} }
+
   /* ---------- alternating light / dark sections ---------- */
   .hero, #productshot, #decisions, #outcomes{background:#F4F2ED;}
   #overview, #problem, #system, footer.end{
@@ -300,8 +314,8 @@
     <div class="wrap hero-inner">
       <div class="eyebrow">Case Study · New Product Channel</div>
       <h1>Building <em>InApp</em>.</h1>
-      <p class="lede">ALFA already reaches users through three channels — <strong class="text-hi">SMS, Email and Push Notifications</strong>. InApp is the <strong>fourth</strong>: messaging delivered directly inside the product itself, configured on top of ALFA's existing, mature design system (v5.0).</p>
-      <p class="lede">This case study walks through the Molecules layer built for InApp — the components that make a dense configuration experience possible: sidebars, dialogs, tables and settings panels.</p>
+      <p class="lede">ALFA already reaches users through three channels — <strong class="text-hi">SMS, Email and Push Notifications</strong>. InApp is the <strong>fourth</strong>: messaging delivered directly inside the product itself, configured on top of ALFA's existing, mature design system.</p>
+      <p class="lede">I designed and delivered the design system behind InApp — and it carried the project all the way to the finished template configurator: interactive panels, overviews, and a large library of component variants and edge cases.</p>
 
       <div class="meta">
         <div class="meta-item">
@@ -314,7 +328,7 @@
         </div>
         <div class="meta-item">
           <div class="meta-label">Product</div>
-          <div class="meta-value">ALFA</div>
+          <div class="meta-value">InApp</div>
         </div>
         <div class="meta-item">
           <div class="meta-label">Existing channels</div>
@@ -334,11 +348,13 @@
       <div>
         <h2 class="section-title">A configuration surface, not a marketing surface.</h2>
         <div class="section-body">
-          <p class="text-hi-large">In plain terms: <strong>InApp is a template configurator.</strong> It's where operators build the messages, banners and guided flows that appear directly inside the product — picking the layout, filling in the content, setting who sees it and when, then publishing it as a template.</p>
-          <p class="mt-16">SMS, Email and Push Notifications all share one trait: the operator configures the message, and it leaves the product. InApp breaks that pattern — the message <strong>stays inside the product</strong>, so the tooling to build it has to live there too: dense sidebars full of margin, padding, border and shadow controls; dialogs for creating templates; tables for managing data sources; popovers for fine-tuning a single variable.</p>
+          <p class="lead">In plain terms: <strong>InApp is a template configurator.</strong> It's where operators build the messages, banners and guided flows that appear directly inside the product — picking the layout, filling in the content, setting who sees it and when, then publishing it as a template.</p>
+        </div>
+        <div class="section-body block">
+          <p>SMS, Email and Push Notifications all share one trait: the operator configures the message, and it leaves the product. InApp breaks that pattern — the message <strong>stays inside the product</strong>, so the tooling to build it has to live there too: dense sidebars full of margin, padding, border and shadow controls; dialogs for creating templates; tables for managing data sources; popovers for fine-tuning a single variable.</p>
         </div>
 
-    <div id="role" class="section-mt-48-pt-32-border">
+    <div id="role" class="block block--rule block-split">
       <h3 class="role-heading">My role</h3>
       <ul class="role-list">
         <li>Lead UX/UI design for the InApp channel</li>
@@ -351,8 +367,8 @@
       </ul>
     </div>
 
-    <div class="mt-32">
-      <p class="system-content-width">The InApp channel was designed as a scalable extension of ALFA rather than a standalone product. The resulting system provides a shared foundation for template creation, responsive behaviour and future channel expansion.</p>
+    <div class="section-body block">
+      <p>The InApp channel was designed as a scalable extension of ALFA rather than a standalone product. The resulting system provides a shared foundation for template creation, responsive behaviour and future channel expansion.</p>
     </div>
       </div>
     </div>
